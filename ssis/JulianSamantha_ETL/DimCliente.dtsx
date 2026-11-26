@@ -1,0 +1,1033 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/14/2026 5:57:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC-ESTUDIANTE"
+  DTS:CreatorName="JulianSamantha"
+  DTS:DTSID="{8E1F8B1C-047B-48A9-A381-950127B8EE00}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:ProtectionLevel="0"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="9226"
+  DTS:ObjectName="DimCliente"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{1B53C822-667D-49F9-918E-604EC0E71BF9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CCM_DimCliente]"
+      DTS:CreationName="CACHE"
+      DTS:DTSID="{1AC50DF7-8721-4E12-84F8-705DC213B3D6}"
+      DTS:ObjectName="CCM_DimCliente">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager>
+          <DTS:CacheColumns>
+            <DTS:CacheColumn
+              DTS:DataType="3"
+              DTS:IndexPosition="1"
+              DTS:ObjectName="customerid"
+              DTS:DTSID="{15FD4B0F-AA55-4F0A-99EE-716FAB63677F}"
+              DTS:CreationName="" />
+            <DTS:CacheColumn
+              DTS:DataType="3"
+              DTS:ObjectName="clientekey"
+              DTS:DTSID="{E9092E75-2FE8-406C-8423-76EA284F1F38}"
+              DTS:CreationName="" />
+          </DTS:CacheColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT 1 - Cache claves DimCliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D2E3C537-B3D4-4165-ACEF-B1855581E6CC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT 1 - Cache claves DimCliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT 1 - Cache claves DimCliente\Cache Transform"
+              componentClassID="Microsoft.Cache"
+              contactInfo="Cache Transform;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Writes data to a cache (a .caw file) with the Cache Connection Manager. Reuse the cache between multiple Lookup transforms to reduce database load. Share the cache to reduce memory usage. Note: cache data is stored in clear text and not recommended for sensitive data."
+              name="Cache Transform"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Connections[CacheConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CCM_DimCliente]"
+                  connectionManagerRefId="Package.ConnectionManagers[CCM_DimCliente]"
+                  description="The connection used to access the cache."
+                  name="CacheConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Inputs[Cache Input]"
+                  hasSideEffects="true"
+                  name="Cache Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Inputs[Cache Input].Columns[customerid]"
+                      cachedDataType="i4"
+                      cachedName="customerid"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[customerid]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="The cache column associated with the input column."
+                          name="CacheColumnName">customerid</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Inputs[Cache Input].Columns[clientekey]"
+                      cachedDataType="i4"
+                      cachedName="clientekey"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[clientekey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="The cache column associated with the input column."
+                          name="CacheColumnName">clientekey</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Outputs[Cache Output]"
+                  name="Cache Output"
+                  synchronousInputId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Inputs[Cache Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT customerid, clientekey FROM dimcliente</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="{398DB794-396C-4294-ABE5-019899DE646C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW_ADONET]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[customerid]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[customerid]"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[customerid]"
+                      name="customerid"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[clientekey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[clientekey]"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[clientekey]"
+                      name="clientekey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[customerid]"
+                      dataType="i4"
+                      name="customerid" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[clientekey]"
+                      dataType="i4"
+                      name="clientekey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[customerid]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[customerid]"
+                      name="customerid" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[clientekey]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[clientekey]"
+                      name="clientekey" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT 1 - Cache claves DimCliente.Paths[Salida de origen de ADO NET]"
+              endId="Package\DFT 1 - Cache claves DimCliente\Cache Transform.Inputs[Cache Input]"
+              name="Salida de origen de ADO NET"
+              startId="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT 2 - Cargar DimCliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D3228C9C-2E50-4BCC-8064-DFF09F8B957A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT 2 - Cargar DimCliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT 2 - Cargar DimCliente\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT 2 - Cargar DimCliente\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Derived Column.Inputs[Derived Column Input].Columns[NombreCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="101"
+                      cachedName="NombreCliente"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreCliente]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[TRIM]([REPLACENULL](#{Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreCliente]},"Sin nombre"))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(REPLACENULL(NombreCliente,"Sin nombre"))</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimCliente\Derived Column.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimCliente\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Carga datos en una base de datos compatible con ADO.NET que use una vista o tabla de base de datos. Se cargan datos en una tabla nueva o existente. Por ejemplo, se usa un proveedor ADO.NET para ODBC para cargar datos en un destino ODBC.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;2"
+              description="Carga datos en una base de datos compatible con ADO.NET que use una vista o tabla de base de datos. Se cargan datos en una tabla nueva o existente. Por ejemplo, se usa un proveedor ADO.NET para ODBC para cargar datos en un destino ODBC."
+              name="Destino de ADO NET"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de destino."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"public"."dimcliente"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifique el número de filas por lote. El valor predeterminado es 0, que utiliza el mismo tamaño que el búfer interno de SSIS. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito. "
+                  expressionType="Notify"
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Especifica si se debe usar la interfaz SqlBulkCopy para mejorar el rendimiento de las operaciones de inserción masiva. No todos los proveedores admiten esta interfaz."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">false</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="{398DB794-396C-4294-ABE5-019899DE646C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW_ADONET]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de ADO NET">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[CustomerID]"
+                      cachedDataType="i4"
+                      cachedName="CustomerID"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[customerid]"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[CustomerID]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[NumeroCuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="NumeroCuenta"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[numerocuenta]"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroCuenta]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[NombreCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="101"
+                      cachedName="NombreCliente"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[nombrecliente]"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreCliente]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[TipoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="TipoCliente"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[tipocliente]"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[TipoCliente]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[clientekey]"
+                      dataType="i4"
+                      name="clientekey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[customerid]"
+                      dataType="i4"
+                      name="customerid" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[numerocuenta]"
+                      dataType="wstr"
+                      length="10"
+                      name="numerocuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[nombrecliente]"
+                      dataType="wstr"
+                      length="160"
+                      name="nombrecliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[tipocliente]"
+                      dataType="wstr"
+                      length="10"
+                      name="tipocliente" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de ADO NET"
+                  synchronousInputId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 2 - Cargar DimCliente\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from () [refTable]
+where [refTable].[customerid] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="customerid" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="clientekey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[CustomerID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 2 - Cargar DimCliente\Lookup.Connections[CacheConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CCM_DimCliente]"
+                  connectionManagerRefId="Package.ConnectionManagers[CCM_DimCliente]"
+                  description="Connection manager used to access lookup data."
+                  name="CacheConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT 2 - Cargar DimCliente\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Lookup.Inputs[Lookup Input].Columns[CustomerID]"
+                      cachedDataType="i4"
+                      cachedName="CustomerID"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[CustomerID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">customerid</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimCliente\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimCliente\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimCliente\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT
+    c.CustomerID,
+    CAST(c.AccountNumber AS NVARCHAR(10)) AS NumeroCuenta,
+    CASE
+        WHEN c.StoreID  IS NOT NULL THEN s.Name
+        WHEN c.PersonID IS NOT NULL THEN CONCAT(p.FirstName, N' ', p.LastName)
+    END                                   AS NombreCliente,
+    CASE
+        WHEN c.StoreID IS NOT NULL THEN N'Tienda'
+        ELSE N'Persona'
+    END                                   AS TipoCliente
+FROM Sales.Customer c
+LEFT JOIN Sales.Store   s ON s.BusinessEntityID = c.StoreID
+LEFT JOIN Person.Person p ON p.BusinessEntityID = c.PersonID;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{0B83C960-18E6-4800-8E5C-56900A31D493}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_AW_OLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroCuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeroCuenta]"
+                      length="10"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroCuenta]"
+                      name="NumeroCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombreCliente]"
+                      length="101"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreCliente]"
+                      name="NombreCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[TipoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TipoCliente]"
+                      length="7"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[TipoCliente]"
+                      name="TipoCliente"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      dataType="i4"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeroCuenta]"
+                      dataType="wstr"
+                      length="10"
+                      name="NumeroCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombreCliente]"
+                      dataType="wstr"
+                      length="101"
+                      name="NombreCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TipoCliente]"
+                      dataType="wstr"
+                      length="7"
+                      name="TipoCliente" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeroCuenta]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeroCuenta]"
+                      name="NumeroCuenta" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombreCliente]"
+                      dataType="wstr"
+                      length="101"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombreCliente]"
+                      name="NombreCliente" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TipoCliente]"
+                      dataType="wstr"
+                      length="7"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TipoCliente]"
+                      name="TipoCliente" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT 2 - Cargar DimCliente.Paths[Derived Column Output]"
+              endId="Package\DFT 2 - Cargar DimCliente\Lookup.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT 2 - Cargar DimCliente\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT 2 - Cargar DimCliente.Paths[Lookup No Match Output]"
+              endId="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET.Inputs[Entrada de destino de ADO NET]"
+              name="Lookup No Match Output"
+              startId="Package\DFT 2 - Cargar DimCliente\Lookup.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT 2 - Cargar DimCliente.Paths[OLE DB Source Output]"
+              endId="Package\DFT 2 - Cargar DimCliente\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT 2 - Cargar DimCliente\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{FFAF4179-2F50-4740-86DD-E714EFDB8480}"
+      DTS:From="Package\DFT 1 - Cache claves DimCliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT 2 - Cargar DimCliente" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="242,42"
+          Id="Package\DFT 1 - Cache claves DimCliente"
+          TopLeft="114.5,13.5" />
+        <NodeLayout
+          Size="209,42"
+          Id="Package\DFT 2 - Cargar DimCliente"
+          TopLeft="127.5,116.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="233.75,55.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61"
+              Start="0,0"
+              End="0,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT 1 - Cache claves DimCliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="179,42"
+          Id="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET"
+          TopLeft="143.5,14.5" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\DFT 1 - Cache claves DimCliente\Cache Transform"
+          TopLeft="156.5,108.5" />
+        <EdgeLayout
+          Id="Package\DFT 1 - Cache claves DimCliente.Paths[Salida de origen de ADO NET]"
+          TopLeft="235.75,56.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 1 - Cache claves DimCliente\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT 2 - Cargar DimCliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT 2 - Cargar DimCliente\OLE DB Source"
+          TopLeft="145.5,12.5" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\DFT 2 - Cargar DimCliente\Derived Column"
+          TopLeft="138.5,89.5" />
+        <EdgeLayout
+          Id="Package\DFT 2 - Cargar DimCliente.Paths[OLE DB Source Output]"
+          TopLeft="220.75,54.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="115,42"
+          Id="Package\DFT 2 - Cargar DimCliente\Lookup"
+          TopLeft="159.25,175.5" />
+        <EdgeLayout
+          Id="Package\DFT 2 - Cargar DimCliente.Paths[Derived Column Output]"
+          TopLeft="217.125,131.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44"
+              Start="0,0"
+              End="0,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183,42"
+          Id="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET"
+          TopLeft="128,255.5" />
+        <EdgeLayout
+          Id="Package\DFT 2 - Cargar DimCliente.Paths[Lookup No Match Output]"
+          TopLeft="218.125,217.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,9.4453125,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 2 - Cargar DimCliente\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 2 - Cargar DimCliente\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 2 - Cargar DimCliente\Destino de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

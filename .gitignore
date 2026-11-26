@@ -1,0 +1,16 @@
+# Visual Studio / SSIS
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dtproj.user
+
+# Power BI (archivos temporales)
+*.pbix.bak
+~$*
+
+# Respaldos de bases y otros
+*.bak
+*.zip
+Thumbs.db

@@ -1,0 +1,1059 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/14/2026 5:03:51 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC-ESTUDIANTE"
+  DTS:CreatorName="JulianSamantha"
+  DTS:DTSID="{3E31AF58-FD62-4ED1-896F-ED8DC339CDE2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:ProtectionLevel="0"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="9226"
+  DTS:ObjectName="DimTerritorio"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{2AE6584F-A540-45CF-9AFC-02302E03188D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CCM_DimTerritorio]"
+      DTS:CreationName="CACHE"
+      DTS:DTSID="{165139FD-17FE-41C8-81E8-67CFDEC9B8B6}"
+      DTS:ObjectName="CCM_DimTerritorio">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager>
+          <DTS:CacheColumns>
+            <DTS:CacheColumn
+              DTS:DataType="3"
+              DTS:IndexPosition="1"
+              DTS:ObjectName="territoryid"
+              DTS:DTSID="{086616E1-0539-4095-9939-04E8A3EB06B4}"
+              DTS:CreationName="" />
+            <DTS:CacheColumn
+              DTS:DataType="3"
+              DTS:ObjectName="territoriokey"
+              DTS:DTSID="{FAF62357-A1DB-4FCC-BBCC-48852B2A8816}"
+              DTS:CreationName="" />
+          </DTS:CacheColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT 1 - Cache claves DimTerritorio"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7F868D6E-5212-44DA-96EB-FDDAB5DFF66D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT 1 - Cache claves DimTerritorio"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform"
+              componentClassID="Microsoft.Cache"
+              contactInfo="Cache Transform;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Writes data to a cache (a .caw file) with the Cache Connection Manager. Reuse the cache between multiple Lookup transforms to reduce database load. Share the cache to reduce memory usage. Note: cache data is stored in clear text and not recommended for sensitive data."
+              name="Cache Transform">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Connections[CacheConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CCM_DimTerritorio]"
+                  connectionManagerRefId="Package.ConnectionManagers[CCM_DimTerritorio]"
+                  description="The connection used to access the cache."
+                  name="CacheConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Inputs[Cache Input]"
+                  hasSideEffects="true"
+                  name="Cache Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Inputs[Cache Input].Columns[territoryid]"
+                      cachedDataType="i4"
+                      cachedName="territoryid"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[territoryid]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="The cache column associated with the input column."
+                          name="CacheColumnName">territoryid</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Inputs[Cache Input].Columns[territoriokey]"
+                      cachedDataType="i4"
+                      cachedName="territoriokey"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[territoriokey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="The cache column associated with the input column."
+                          name="CacheColumnName">territoriokey</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Outputs[Cache Output]"
+                  name="Cache Output"
+                  synchronousInputId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Inputs[Cache Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Consume datos de SQL Server, OLE DB, ODBC u Oracle mediante el correspondiente proveedor de datos de .NET Framework. Se usa una instrucción Transact-SQL para definir el conjunto de resultados. Por ejemplo, se extraen datos de SQL Server con el proveedor de datos de .NET Framework para SQL Server."
+              name="Origen de ADO NET"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL utilizada por el componente para extraer datos."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT territoryid, territoriokey FROM dimterritorio</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si se debe permitir que columnas externas que no sean de cadenas se conviertan implícitamente en cadenas en las columnas de salida."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de origen."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especificar el modo de recuperar información de columnas externas"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="{398DB794-396C-4294-ABE5-019899DE646C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW_ADONET]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET]"
+                  name="Salida de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[territoryid]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[territoryid]"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[territoryid]"
+                      name="territoryid"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[territoriokey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[territoriokey]"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].Columns[territoriokey]"
+                      name="territoriokey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[territoryid]"
+                      dataType="i4"
+                      name="territoryid" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET].ExternalColumns[territoriokey]"
+                      dataType="i4"
+                      name="territoriokey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de ADO NET">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[territoryid]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[territoryid]"
+                      name="territoryid" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[territoriokey]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[territoriokey]"
+                      name="territoriokey" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de error de origen de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT 1 - Cache claves DimTerritorio.Paths[Salida de origen de ADO NET]"
+              endId="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform.Inputs[Cache Input]"
+              name="Salida de origen de ADO NET"
+              startId="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET.Outputs[Salida de origen de ADO NET]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT 2 - Cargar DimTerritorio"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5AEDA6C1-A78C-41F6-B604-A1CA41172D72}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT 2 - Cargar DimTerritorio"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Inputs[Derived Column Input].Columns[NombreTerritorio]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="NombreTerritorio"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreTerritorio]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[TRIM](#{Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreTerritorio]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(NombreTerritorio)</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Carga datos en una base de datos compatible con ADO.NET que use una vista o tabla de base de datos. Se cargan datos en una tabla nueva o existente. Por ejemplo, se usa un proveedor ADO.NET para ODBC para cargar datos en un destino ODBC.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;2"
+              description="Carga datos en una base de datos compatible con ADO.NET que use una vista o tabla de base de datos. Se cargan datos en una tabla nueva o existente. Por ejemplo, se usa un proveedor ADO.NET para ODBC para cargar datos en un destino ODBC."
+              name="Destino de ADO NET"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Nombre de la tabla de la base de datos de destino."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"public"."dimterritorio"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifique el número de filas por lote. El valor predeterminado es 0, que utiliza el mismo tamaño que el búfer interno de SSIS. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito. "
+                  expressionType="Notify"
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Especifica si se debe usar la interfaz SqlBulkCopy para mejorar el rendimiento de las operaciones de inserción masiva. No todos los proveedores admiten esta interfaz."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">false</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Connections[IDbConnection]"
+                  connectionManagerID="{398DB794-396C-4294-ABE5-019899DE646C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW_ADONET]"
+                  description="Administrador de conexiones administrado"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de ADO NET">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[TerritoryID]"
+                      cachedDataType="i4"
+                      cachedName="TerritoryID"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[territoryid]"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[TerritoryID]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[NombreTerritorio]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="NombreTerritorio"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[nombreterritorio]"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreTerritorio]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[GrupoTerritorio]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="GrupoTerritorio"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[grupoterritorio]"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[GrupoTerritorio]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[CodigoPais]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CodigoPais"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[codigopais]"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoPais]" />
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].Columns[NombrePais]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="NombrePais"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[nombrepais]"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombrePais]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[territoriokey]"
+                      dataType="i4"
+                      name="territoriokey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[territoryid]"
+                      dataType="i4"
+                      name="territoryid" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[nombreterritorio]"
+                      dataType="wstr"
+                      length="50"
+                      name="nombreterritorio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[grupoterritorio]"
+                      dataType="wstr"
+                      length="50"
+                      name="grupoterritorio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[codigopais]"
+                      dataType="wstr"
+                      length="3"
+                      name="codigopais" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET].ExternalColumns[nombrepais]"
+                      dataType="wstr"
+                      length="50"
+                      name="nombrepais" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de ADO NET"
+                  synchronousInputId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Outputs[Salida de error de destino de ADO NET].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 2 - Cargar DimTerritorio\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from () [refTable]
+where [refTable].[territoryid] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="territoryid" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="territoriokey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[TerritoryID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Connections[CacheConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CCM_DimTerritorio]"
+                  connectionManagerRefId="Package.ConnectionManagers[CCM_DimTerritorio]"
+                  description="Connection manager used to access lookup data."
+                  name="CacheConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Inputs[Lookup Input].Columns[TerritoryID]"
+                      cachedDataType="i4"
+                      cachedName="TerritoryID"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[TerritoryID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">territoryid</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT
+    t.TerritoryID,
+    t.Name              AS NombreTerritorio,
+    t.[Group]           AS GrupoTerritorio,
+    t.CountryRegionCode AS CodigoPais,
+    cr.Name             AS NombrePais
+FROM Sales.SalesTerritory t
+JOIN Person.CountryRegion cr ON cr.CountryRegionCode = t.CountryRegionCode;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{0B83C960-18E6-4800-8E5C-56900A31D493}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_AW_OLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[TerritoryID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TerritoryID]"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[TerritoryID]"
+                      name="TerritoryID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreTerritorio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombreTerritorio]"
+                      length="50"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreTerritorio]"
+                      name="NombreTerritorio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[GrupoTerritorio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GrupoTerritorio]"
+                      length="50"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[GrupoTerritorio]"
+                      name="GrupoTerritorio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoPais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoPais]"
+                      length="3"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoPais]"
+                      name="CodigoPais"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombrePais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombrePais]"
+                      length="50"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombrePais]"
+                      name="NombrePais"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TerritoryID]"
+                      dataType="i4"
+                      name="TerritoryID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombreTerritorio]"
+                      dataType="wstr"
+                      length="50"
+                      name="NombreTerritorio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GrupoTerritorio]"
+                      dataType="wstr"
+                      length="50"
+                      name="GrupoTerritorio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoPais]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoPais" />
+                    <externalMetadataColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombrePais]"
+                      dataType="wstr"
+                      length="50"
+                      name="NombrePais" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TerritoryID]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TerritoryID]"
+                      name="TerritoryID" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombreTerritorio]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombreTerritorio]"
+                      name="NombreTerritorio" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GrupoTerritorio]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GrupoTerritorio]"
+                      name="GrupoTerritorio" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoPais]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoPais]"
+                      name="CodigoPais" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombrePais]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombrePais]"
+                      name="NombrePais" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT 2 - Cargar DimTerritorio.Paths[Derived Column Output]"
+              endId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT 2 - Cargar DimTerritorio.Paths[Lookup No Match Output]"
+              endId="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET.Inputs[Entrada de destino de ADO NET]"
+              name="Lookup No Match Output"
+              startId="Package\DFT 2 - Cargar DimTerritorio\Lookup.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT 2 - Cargar DimTerritorio.Paths[OLE DB Source Output]"
+              endId="Package\DFT 2 - Cargar DimTerritorio\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{9B0B6803-2ED4-4E78-9ECC-A5C97E18BE51}"
+      DTS:From="Package\DFT 1 - Cache claves DimTerritorio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT 2 - Cargar DimTerritorio" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="252,42"
+          Id="Package\DFT 1 - Cache claves DimTerritorio"
+          TopLeft="125,62" />
+        <NodeLayout
+          Size="219,42"
+          Id="Package\DFT 2 - Cargar DimTerritorio"
+          TopLeft="138.5,137.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="249.5,104">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.5"
+              Start="0,0"
+              End="0,26">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT 1 - Cache claves DimTerritorio">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="179,42"
+          Id="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET"
+          TopLeft="153.5,69.5" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\DFT 1 - Cache claves DimTerritorio\Cache Transform"
+          TopLeft="158.5,146.5" />
+        <EdgeLayout
+          Id="Package\DFT 1 - Cache claves DimTerritorio.Paths[Salida de origen de ADO NET]"
+          TopLeft="241.75,111.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 1 - Cache claves DimTerritorio\Origen de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT 2 - Cargar DimTerritorio">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source"
+          TopLeft="156.5,13.5" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\DFT 2 - Cargar DimTerritorio\Derived Column"
+          TopLeft="159,83" />
+        <EdgeLayout
+          Id="Package\DFT 2 - Cargar DimTerritorio.Paths[OLE DB Source Output]"
+          TopLeft="236.5,55.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.5"
+              Start="0,0"
+              End="0,20">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="115,42"
+          Id="Package\DFT 2 - Cargar DimTerritorio\Lookup"
+          TopLeft="182.5,149.5" />
+        <EdgeLayout
+          Id="Package\DFT 2 - Cargar DimTerritorio.Paths[Derived Column Output]"
+          TopLeft="239,125">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.5"
+              Start="0,0"
+              End="0,17">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183,42"
+          Id="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET"
+          TopLeft="152.222222222222,242.222222222222" />
+        <EdgeLayout
+          Id="Package\DFT 2 - Cargar DimTerritorio.Paths[Lookup No Match Output]"
+          TopLeft="241.861111111111,191.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.7222222222223"
+              Start="0,0"
+              End="0,43.2222222222223">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.2222222222223" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,15.8064236111111,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 2 - Cargar DimTerritorio\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 2 - Cargar DimTerritorio\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT 2 - Cargar DimTerritorio\Destino de ADO NET">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

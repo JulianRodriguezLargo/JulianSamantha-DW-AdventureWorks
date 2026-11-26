@@ -1,0 +1,7 @@
+*.pbix binary
+*.pdf  binary
+*.png  binary
+*.dtsx   text eol=crlf
+*.dtproj text eol=crlf
+*.conmgr text eol=crlf
+*.sql  text
